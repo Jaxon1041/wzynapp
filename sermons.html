@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WZYN App - Sermons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/blacksword" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="live-audio" crossorigin="anonymous"></audio>
+
+    <div class="app-container">
+        
+        <main class="content">
+            
+            <div class="card news-card">
+                <div class="news-header">Sermon Vault</div>
+                <h3 style="text-align: center; margin-bottom: 5px;">Bemiss Road Baptist Church</h3>
+                <p style="text-align: center; color: #555; font-size: 0.95rem;">Reaching the lost and refreshing the saints.</p>
+            </div>
+
+            <div class="card" style="padding: 10px;">
+                <div style="color: #005573; font-weight: bold; margin-bottom: 8px; font-size: 1.1rem; text-align: center;">
+                    <i class="fas fa-headphones"></i> Recent Audio Archives
+                </div>
+                <div style="width: 100%; height: 350px; overflow: hidden; border-radius: 8px; border: 1px solid #ddd;">
+                    <iframe src="https://embed.sermonaudio.com/browser/a/73261912362098/" 
+                            width="100%" 
+                            height="100%" 
+                            allow="autoplay; encrypted-media" 
+                            loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="card jubilee-card" style="border-color: #8c733a; padding: 20px 15px;">
+                <p style="font-style: italic; font-size: 1.1rem; font-weight: normal; color: #444; line-height: 1.4; margin-bottom: 8px;">
+                    "Be strong and courageous. Do not be terrified; do not be discouraged, for the Lord your God will be with you wherever you go."
+                </p>
+                <span style="color: #8c733a; font-weight: bold; font-size: 1rem; letter-spacing: 1px;">JOSHUA 1:9</span>
+            </div>
+
+        </main>
+
+        <div class="floating-chat">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <div class="nav-live-container">
+                <button id="live-toggle-btn" class="nav-live-btn" onclick="toggleLiveStream()">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Live</span>
+                </button>
+            </div>
+            <a href="https://tithe.ly/give_new/www/#/tithely/give-one-time/4535080" target="_blank" class="nav-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Donate</span>
+            </a>
+            <a href="sermons.html" class="nav-item active">
+                <i class="fas fa-bible"></i>
+                <span>Sermons</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('live-audio');
+        const liveBtn = document.getElementById('live-toggle-btn');
+        const streamUrl = "http://shout2.brnstream.com:8074/stream?type=http&nocache=146232";
+
+        function toggleLiveStream() {
+            if (audio.paused || audio.src === "") {
+                audio.src = streamUrl + "?nocache=" + new Date().getTime();
+                audio.play().then(() => {
+                    liveBtn.style.backgroundColor = "#00a86b"; 
+                    liveBtn.querySelector('span').innerText = "Playing";
+                }).catch(error => console.error(error));
+            } else {
+                audio.pause();
+                audio.src = ""; 
+                liveBtn.style.backgroundColor = "#bd1212"; 
+                liveBtn.querySelector('span').innerText = "Live";
+            }
+        }
+    </script>
+</body>
+</html>

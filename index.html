@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WZYN App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/blacksword" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="live-audio" crossorigin="anonymous"></audio>
+
+    <div class="app-container">
+        
+        <main class="content">
+            
+            <header class="app-header">
+                <div class="header-overlay">
+                    <img src="wzyn-logo.png" alt="WZYN Valdosta Forsyth" class="main-logo">
+                </div>
+            </header>
+            
+            <div class="social-buttons">
+                <a href="#" class="btn-social facebook"><i class="fab fa-facebook"></i> facebook</a>
+                <a href="#" class="btn-social youtube"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+
+            <div class="card jubilee-card">
+                <h2>Jubilee 2027</h2>
+                <p>is coming! Click for info!</p>
+            </div>
+
+            <div class="member-day">
+                <h3>MEMBER OF THE DAY:</h3>
+                <div class="member-name">LINN TAYLOR</div>
+            </div>
+
+            <div class="card sermon-card">
+                <div class="sermon-label">Sermon of the week</div>
+                <div class="sermon-player-container">
+                    <iframe tabindex="-1" src="https://embed.sermonaudio.com/player/a/73261912362098/" frameborder="0" scrolling="no"></iframe>
+                </div>
+            </div>
+
+            <div class="card news-card">
+                <div class="news-header">News</div>
+                <h3>Forsyth Station is Live!</h3>
+                <p>The new radio that WZYN Radio has purchased is now live and broadcasting...</p>
+            </div>
+
+        </main>
+
+        <div class="floating-chat">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <div class="nav-live-container">
+                <button id="live-toggle-btn" class="nav-live-btn" onclick="toggleLiveStream()">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Live</span>
+                </button>
+            </div>
+            <a href="https://tithe.ly/give_new/www/#/tithely/give-one-time/4535080" target="_blank" class="nav-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Donate</span>
+            </a>
+            <a href="sermons.html" class="nav-item">
+                <i class="fas fa-bible"></i>
+                <span>Sermons</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('live-audio');
+        const liveBtn = document.getElementById('live-toggle-btn');
+        const streamUrl = "http://shout2.brnstream.com:8074/stream?type=http&nocache=146232";
+
+        function toggleLiveStream() {
+            if (audio.paused || audio.src === "") {
+                audio.src = streamUrl + "?nocache=" + new Date().getTime();
+                
+                audio.play()
+                    .then(() => {
+                        liveBtn.style.backgroundColor = "#00a86b"; 
+                        liveBtn.querySelector('span').innerText = "Playing";
+                    })
+                    .catch(error => {
+                        console.error("Playback failed: ", error);
+                        alert("Unable to connect to the live stream right now.");
+                    });
+            } else {
+                audio.pause();
+                audio.src = ""; 
+                liveBtn.style.backgroundColor = "#bd1212"; 
+                liveBtn.querySelector('span').innerText = "Live";
+            }
+        }
+    </script>
+
+</body>
+</html>

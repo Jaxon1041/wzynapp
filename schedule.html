@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WZYN App - Schedule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/blacksword" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="live-audio" crossorigin="anonymous"></audio>
+
+    <div class="app-container">
+        
+        <main class="content">
+            
+            <div class="card news-card">
+                <div class="news-header">Broadcast Schedule</div>
+                <h3 style="text-align: center; margin-bottom: 15px;">Tune in for sound Bible preaching & gospel music</h3>
+            </div>
+
+            <div class="card" style="border-color: #8c733a;">
+                <h3 style="color: #bd1212; border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 10px;">Weekday Lineup</h3>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>6:15 AM</strong> - Family Altar Program <span style="color:#666;">(Lester Roloff)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>7:00 AM</strong> - Bible Baptist Broadcast <span style="color:#666;">(Tommy Turner)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>7:30 AM</strong> - Morning Refresh <span style="color:#666;">(Justin Atchison)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>8:10 AM</strong> - Enjoying the Journey <span style="color:#666;">(Scott Pauley)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>10:00 AM</strong> - Keep Thy Heart Daily <span style="color:#666;">(Cody Sturgill)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>10:30 AM</strong> - Macedonia Moment <span style="color:#666;">(Various Preachers)</span></p>
+                <p style="font-size: 1.05rem;"><strong>11:00 AM</strong> - Cherishing Scriptures <span style="color:#666;">(Brad Bailey)</span></p>
+            </div>
+
+            <div class="card" style="border-color: #8c733a;">
+                <h3 style="color: #bd1212; border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 10px;">Sunday Broadcasts</h3>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>7:30 AM</strong> - The Gospel Trumpet <span style="color:#666;">(Derek Farmer)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>8:00 AM</strong> - Hedges & Highways <span style="color:#666;">(Robert Jones)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>8:30 AM</strong> - Sunday Start-Up <span style="color:#666;">(Hannah, Kailee, Jaxon)</span></p>
+                <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>9:30 AM</strong> - Everlasting Truth <span style="color:#666;">(Kaleb O'Steen)</span></p>
+                <p style="font-size: 1.05rem;"><strong>11:00 AM</strong> - Bemiss Road Baptist Service <span style="color:#666;">(Live Broadcast)</span></p>
+            </div>
+
+            <div class="card" style="background-color: #fcf8e3; border-color: #faebcc; color: #8a6d3b;">
+                <h4 style="margin-bottom: 5px;"><i class="fas fa-info-circle"></i> Daily Service Vault Bulletins</h4>
+                <p style="font-size: 0.95rem; line-height: 1.3;">News updates air at the top and bottom of every hour. Obituaries are broadcast daily at 9:45 AM and 3:45 PM.</p>
+            </div>
+
+        </main>
+
+        <div class="floating-chat">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="schedule.html" class="nav-item active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <div class="nav-live-container">
+                <button id="live-toggle-btn" class="nav-live-btn" onclick="toggleLiveStream()">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Live</span>
+                </button>
+            </div>
+            <a href="https://tithe.ly/give_new/www/#/tithely/give-one-time/4535080" target="_blank" class="nav-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Donate</span>
+            </a>
+            <a href="sermons.html" class="nav-item">
+                <i class="fas fa-bible"></i>
+                <span>Sermons</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('live-audio');
+        const liveBtn = document.getElementById('live-toggle-btn');
+        const streamUrl = "http://shout2.brnstream.com:8074/stream?type=http&nocache=146232";
+
+        function toggleLiveStream() {
+            if (audio.paused || audio.src === "") {
+                audio.src = streamUrl + "?nocache=" + new Date().getTime();
+                audio.play().then(() => {
+                    liveBtn.style.backgroundColor = "#00a86b"; 
+                    liveBtn.querySelector('span').innerText = "Playing";
+                }).catch(error => console.error(error));
+            } else {
+                audio.pause();
+                audio.src = ""; 
+                liveBtn.style.backgroundColor = "#bd1212"; 
+                liveBtn.querySelector('span').innerText = "Live";
+            }
+        }
+    </script>
+</body>
+</html>

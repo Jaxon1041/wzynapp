@@ -1,0 +1,279 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* App Viewport Container Frame */
+.app-container {
+    width: 100%;
+    max-width: 430px; 
+    height: 100vh; 
+    max-height: 932px;
+    background: #ffffff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+/* Header Banner Configuration */
+.app-header {
+    background-image: url('american-flag-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 140px;
+    width: 100%;
+    flex-shrink: 0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.header-overlay {
+    background: rgba(255, 255, 255, 0.1);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.main-logo {
+    max-width: 90%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+/* Scroll Area Layout */
+.content {
+    padding: 15px;
+    flex: 1;
+    overflow-y: auto; 
+    padding-bottom: 110px; /* Space buffer to clear fixed bottom navigation elements */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Social Row Layout */
+.social-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.btn-social {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.facebook { background-color: #0b547d; }
+.youtube { background-color: #055370; }
+
+.card {
+    border: 3px solid #005573;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #fff;
+    width: 100%;
+}
+
+/* Jubilee Design Using Blacksword */
+.jubilee-card {
+    text-align: center;
+    color: #005573;
+}
+
+.jubilee-card h2 {
+    font-family: 'Blacksword', sans-serif;
+    font-size: 3.2rem;
+    font-weight: normal;
+    margin-bottom: -5px;
+}
+
+.jubilee-card p {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Member Board Typographic Details */
+.member-day {
+    text-align: center;
+    margin: 15px 0 25px 0;
+    width: 100%;
+}
+
+.member-day h3 {
+    font-family: 'Georgia', serif;
+    color: #8c733a;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.member-name {
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    font-size: 2.2rem;
+    color: #614e1a;
+    margin-top: -2px;
+}
+
+/* Sermon Audio Integration Layout Elements */
+.sermon-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.sermon-label {
+    color: #bd1212;
+    font-weight: bold;
+    font-size: 1.4rem;
+    width: 28%;
+    line-height: 1.1;
+}
+
+.sermon-player-container {
+    width: 72%;
+    height: 150px;
+    overflow: hidden;
+    border-left: 1px solid #eee;
+    padding-left: 5px;
+}
+
+.sermon-player-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* News Panel Elements */
+.news-card {
+    color: #005573;
+    text-align: center;
+}
+
+.news-header {
+    font-family: 'Blacksword', sans-serif;
+    color: #bd1212;
+    font-size: 3.2rem;
+    margin-bottom: -5px;
+}
+
+.news-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.news-card p {
+    color: #444;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Chat Button Formatting Configuration */
+.floating-chat {
+    position: absolute;
+    bottom: 95px;
+    right: 20px;
+    background-color: #03445c;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* FIXED NAVIGATION BASE BAR RULES */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background-color: #03445c;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 3px solid #022c3d;
+    z-index: 999; /* Places navigation bar over content cards */
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #a4c4d4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item.active, .nav-item:hover {
+    color: #ffffff;
+}
+
+.nav-item i {
+    font-size: 1.3rem;
+}
+
+/* Center Live circle control layer adjustments */
+.nav-live-container {
+    position: relative;
+    top: -15px; 
+    width: 75px;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.nav-live-btn {
+    background-color: #bd1212;
+    color: white;
+    border: 4px solid #ffffff;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nav-live-btn i {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
